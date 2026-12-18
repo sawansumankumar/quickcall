@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: quickcall
+    runtime: docker
+    region: singapore
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: METERED_TURN_CREDENTIALS_URL
+        sync: false
+      - key: STUN_URLS
+        value: stun:stun.l.google.com:19302
+      - key: ROOM_IDLE_EXPIRY
+        value: 10m
+      - key: SIGNALING_HEARTBEAT_INTERVAL
+        value: 20s

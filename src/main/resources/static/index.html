@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>QuickCall</title>
+  <link rel="stylesheet" href="/style.css?v=20261218-ui2">
+</head>
+<body>
+<main class="shell">
+  <section id="homeScreen" class="card home-card" aria-labelledby="brand">
+    <div class="brand-mark" aria-hidden="true">⌁</div>
+    <p class="eyebrow">PRIVATE · SIMPLE · QUICK</p>
+    <h1 id="brand">QuickCall</h1>
+    <p class="subtitle">A quiet place for one good conversation.</p>
+    <div class="call-actions">
+      <button id="videoCallButton" class="primary-button call-button" type="button"><span>▣</span> Video Call</button>
+      <button id="voiceCallButton" class="secondary-button call-button" type="button"><span>◉</span> Voice Call</button>
+    </div>
+    <div class="join-divider"><span>or join with a code</span></div>
+    <form id="joinForm" class="join-form">
+      <label class="sr-only" for="joinCode">Room code</label>
+      <input id="joinCode" maxlength="7" pattern="[A-Za-z0-9]{3}-?[A-Za-z0-9]{3}" placeholder="ABC-123" autocomplete="off" spellcheck="false">
+      <button class="join-button" type="submit">Join</button>
+    </form>
+    <p id="homeError" class="error-message" role="alert"></p>
+  </section>
+
+  <section id="waitingScreen" class="card waiting-card hidden" aria-live="polite">
+    <button id="cancelWaitingButton" class="icon-button top-left" type="button" aria-label="Cancel">×</button>
+    <div class="pulse-ring"><span>⌁</span></div>
+    <p class="eyebrow" id="waitingMode">VIDEO CALL</p>
+    <h2>Share this code</h2>
+    <div class="room-code-row"><strong id="roomCode">---</strong><button id="copyCodeButton" class="copy-button" type="button">Copy</button></div>
+    <p id="copyStatus" class="muted">Your call is ready. Waiting for someone to join...</p>
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="waitingError" class="error-message" role="alert"></p>
+  </section>
+
+  <section id="callScreen" class="call-screen hidden" aria-live="polite">
+    <header class="call-header">
+      <div class="call-brand"><span class="brand-dot"></span><span>QuickCall</span><span class="call-label">PRIVATE CALL</span></div>
+      <div class="call-status"><span id="qualityDot" class="quality-dot"></span><span id="qualityLabel">Connecting</span></div>
+    </header>
+    <div id="videoStage" class="video-stage">
+      <video id="remoteVideo" class="remote-video" autoplay playsinline></video>
+      <div class="stage-shade" aria-hidden="true"></div>
+      <div class="stage-topline"><span class="live-pill"><i></i> LIVE</span><span class="stage-hint">End-to-end peer connection</span></div>
+      <div id="remotePlaceholder" class="remote-placeholder"><div class="remote-placeholder-content"><div class="avatar large">?</div><span id="remoteState">Waiting for the other person...</span></div></div>
+      <div class="local-preview"><span class="preview-label">You</span><video id="localVideo" class="local-video" autoplay muted playsinline></video></div>
+    </div>
+    <div id="voiceStage" class="voice-stage hidden">
+      <div id="remoteAvatar" class="avatar xlarge">?</div>
+      <p id="voiceState">Waiting for the other person...</p>
+      <div class="audio-meter"><span id="audioMeterFill"></span></div>
+      <audio id="remoteAudio" autoplay></audio>
+    </div>
+    <div class="call-footer">
+      <p id="callMessage" class="call-message"></p>
+      <div class="controls">
+        <button id="muteButton" class="control-button" type="button"><span class="control-icon">♩</span><small>Mute</small></button>
+        <button id="cameraButton" class="control-button" type="button"><span class="control-icon">▣</span><small>Camera</small></button>
+        <button id="hangupButton" class="control-button hangup" type="button"><span class="control-icon">×</span><small>End call</small></button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/app.js?v=20261218-7" defer></script>
+</body>
+</html>

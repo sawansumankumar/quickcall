@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: quickcall
+  jackson:
+    default-property-inclusion: non_null
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+
+quickcall:
+  rooms:
+    idle-expiry: ${ROOM_IDLE_EXPIRY:10m}
+    cleanup-interval: ${ROOM_CLEANUP_INTERVAL:30s}
+  rate-limit:
+    max-creates: ${ROOM_CREATE_LIMIT:10}
+    window: ${ROOM_CREATE_WINDOW:1m}
+  ice:
+    stun-urls: ${STUN_URLS:stun:stun.l.google.com:19302}
+    turn-urls: ${TURN_URLS:turn:localhost:3478?transport=udp,turn:localhost:3478?transport=tcp}
+    turn-secret: ${TURN_SHARED_SECRET:quickcall-dev-secret}
+    credential-ttl: ${TURN_CREDENTIAL_TTL:1h}
+    metered-credentials-url: ${METERED_TURN_CREDENTIALS_URL:}
+  signaling:
+    heartbeat-interval: ${SIGNALING_HEARTBEAT_INTERVAL:20s}
+
+logging:
+  level:
+    com.quickcall: INFO
